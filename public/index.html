@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMPEACH TRUMP NOW — Sign the Petition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Matching the site: heavy condensed black + clean sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;600;700&family=Oswald:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Variables ─────────────────────────── */
+    :root {
+      --black:   #0C1A2E;        /* Deep navy instead of pure black */
+      --red:     #C8102E;        /* Flag red - rich and authoritative */
+      --red2:    #E31837;        /* Hover red */
+      --white:   #F5F0E8;        /* Warm cream — easier on the eyes */
+      --offwhite:#EDE8DF;
+      --gray:    #B8C4D4;        /* Cool blue-gray — readable on navy */
+      --dimgray: #2A3F5F;        /* Mid navy for buttons */
+      --border:  #1E3052;        /* Navy border — subtle, not harsh */
+      --success: #22C55E;
+      --input-bg:#0A1628;        /* Darker navy for inputs */
+      --gold:    #FFD700;        /* Star-spangled gold accent */
+      --navy-mid:#102040;        /* Mid-tone navy for section alternates */
+      --navy-light:#152845;      /* Slightly lighter navy for cards */
+    }
+
+    /* ── Reset ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Nav ───────────────────────────────── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 40px;
+      background: var(--black);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 1.4rem;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--red); }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-donate {
+      background: var(--red);
+      color: var(--white) !important;
+      padding: 8px 20px !important;
+    }
+    .nav-donate:hover { background: var(--red2); color: var(--white) !important; }
+    @media (max-width: 640px) {
+      nav { padding: 14px 20px; }
+      .nav-links { gap: 16px; }
+      .nav-links a { font-size: 0.78rem; }
+    }
+
+    /* ── Marquee Banner ────────────────────── */
+    .marquee-bar {
+      background: var(--red);
+      padding: 10px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-inner {
+      display: inline-block;
+      animation: marquee 18s linear infinite;
+    }
+    .marquee-inner span {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--white);
+      padding: 0 36px;
+    }
+    .marquee-inner span::before { content: '★  '; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── Hero ──────────────────────────────── */
+    .hero {
+      text-align: center;
+      padding: 80px 24px 70px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(ellipse at top, #152845 0%, var(--black) 70%);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--red), transparent);
+    }
+    .hero-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FFD700;
+      margin-bottom: 24px;
+      text-shadow: 0 0 24px rgba(255,215,0,0.35);
+    }
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .hero h1 .red { color: var(--red); }
+    .now-text { color: var(--white); }
+    .mp3-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 32px;
+      margin-bottom: 36px;
+    }
+    .mp3-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #FFD700;
+      color: #000;
+      border: none;
+      border-radius: 2px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(0.75rem, 1.8vw, 1rem);
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .mp3-btn:hover { background: #FFC200; transform: scale(1.04); }
+    .hero-year {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(1.2rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--gray);
+      margin-bottom: 28px;
+    }
+    .hero-sub {
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 44px;
+      line-height: 1.6;
+    }
+
+    /* ── Counter ────────────────────────────── */
+    .counter-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .counter-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      color: var(--red);
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+    .counter-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    /* ── Scrolling text section ─────────────── */
+    .scroll-text-bar {
+      overflow: hidden;
+      padding: 18px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--navy-mid);
+    }
+    .scroll-text-inner {
+      display: inline-block;
+      animation: marquee 24s linear infinite;
+      white-space: nowrap;
+    }
+    .scroll-text-inner span {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0 40px;
+    }
+    .scroll-text-inner span.w { color: var(--white); }
+    .scroll-text-inner span.r { color: var(--red); }
+
+    /* ── Mission Section ────────────────────── */
+    .mission {
+      padding: 80px 40px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 20px;
+      white-space: nowrap;
+    }
+    .mission h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.6rem, 4.5vw, 3.5rem);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 30px;
+      white-space: nowrap;
+    }
+    @media (max-width: 480px) {
+      .mission h2 { font-size: clamp(1.3rem, 6vw, 2rem); white-space: normal; }
+      .section-label { font-size: 0.65rem; letter-spacing: 0.1em; white-space: nowrap; }
+      .mission { padding: 60px 16px; }
+    }
+    .mission h2 span { color: var(--red); }
+    .mission p {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.8;
+      color: var(--white);
+      max-width: 660px;
+      margin: 0 auto 16px;
+      text-align: justify;
+    }
+
+    /* ── Pillars grid ────────────────────────── */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    @media (max-width: 720px) { .pillars { grid-template-columns: 1fr; } }
+    .pillar {
+      padding: 48px 36px;
+      border-right: 1px solid var(--border);
+    }
+    .pillar:last-child { border-right: none; }
+    .pillar-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--red);
+      line-height: 1;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .pillar h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .pillar p { font-size: 0.88rem; line-height: 1.65; color: var(--gray); }
+
+    /* ── Form Section ─────────────────────── */
+    .form-section {
+      padding: 80px 24px;
+      background: var(--navy-mid);
+    }
+    .form-section-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .form-section .section-label { text-align: center; }
+    .form-section h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .form-section h2 span { color: var(--red); }
+    .form-section .form-intro {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--gray);
+      margin-bottom: 40px;
+      letter-spacing: 0.03em;
+    }
+
+    /* ── Fields ──────────────────────────── */
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 500px) { .field-row { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field-row .field { margin-bottom: 0; }
+
+    label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+    label .req { color: var(--red); margin-left: 2px; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 13px 16px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.95rem;
+      color: var(--white);
+      outline: none;
+      appearance: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input::placeholder, textarea::placeholder { color: #4A6080; }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(255,215,0,0.15);
+    }
+    input.error-field, select.error-field, textarea.error-field {
+      border-color: var(--red);
+    }
+    textarea { resize: vertical; min-height: 100px; }
+
+    .select-wrap { position: relative; }
+    .select-wrap::after {
+      content: '▾';
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #4A6080;
+      pointer-events: none;
+    }
+    select option { background: #0A1628; color: var(--white); }
+
+    /* ── Divider ─────────────────────────── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 24px 0;
+    }
+    .divider hr { flex: 1; border: none; border-top: 1px solid var(--border); }
+    .divider span {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #4A6080;
+    }
+
+    /* ── Checkboxes ──────────────────────── */
+    .checkbox-group { margin-bottom: 20px; }
+    .checkbox-group-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .checkbox-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 11px;
+      cursor: pointer;
+    }
+    .checkbox-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 3px;
+      accent-color: var(--red);
+    }
+    .checkbox-item span { font-size: 0.88rem; color: var(--gray); line-height: 1.55; }
+    .checkbox-item span strong { color: var(--white); }
+
+    /* ── Submit ──────────────────────────── */
+    .submit-btn {
+      width: 100%;
+      padding: 18px 28px;
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      border-radius: 2px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background 0.15s;
+      margin-top: 6px;
+    }
+    .submit-btn:hover { background: var(--red2); }
+    .submit-btn:disabled { background: #555; cursor: not-allowed; }
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2.5px solid rgba(255,255,255,0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    .submit-btn.loading .spinner { display: block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Messages ────────────────────────── */
+    .msg-box {
+      padding: 14px 18px;
+      border-radius: 2px;
+      font-size: 0.9rem;
+      margin-top: 16px;
+      display: none;
+      line-height: 1.5;
+    }
+    .msg-box.success  { background: rgba(34,197,94,0.12); border: 1px solid #22C55E; color: var(--success); }
+    .msg-box.error-msg{ background: rgba(204,0,0,0.12);   border: 1px solid var(--red); color: #FF6666; }
+    .msg-box.show { display: block; }
+    .field-error { font-size: 0.78rem; color: #FF6666; margin-top: 3px; display: none; }
+    .field-error.show { display: block; }
+
+    /* ── Recent signers ──────────────────── */
+    .recent-section {
+      padding: 60px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--black);
+    }
+    .recent-inner { max-width: 800px; margin: 0 auto; }
+    .recent-inner .section-label { margin-bottom: 28px; text-align: center; }
+    .signer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .signer-card {
+      background: var(--navy-light);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      padding: 14px 16px;
+      border-radius: 2px;
+    }
+    .signer-card .sname {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .signer-card .smeta {
+      font-size: 0.78rem;
+      color: var(--gray);
+      display: flex;
+      gap: 10px;
+    }
+
+    /* ── Success overlay ──────────────────── */
+    .success-overlay { display: none; text-align: center; padding: 20px 0; }
+    .success-overlay.show { display: block; }
+    .success-icon {
+      width: 80px; height: 80px;
+      background: var(--red);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 2.2rem;
+    }
+    .success-overlay h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .success-overlay p { color: var(--gray); font-size: 0.95rem; line-height: 1.65; margin-bottom: 28px; }
+    .share-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .share-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 2px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer; text-decoration: none; border: none;
+      transition: opacity 0.15s;
+    }
+    .share-btn:hover { opacity: 0.85; }
+    .share-btn.twitter  { background: #1DA1F2; color: #fff; }
+    .share-btn.facebook { background: #1877F2; color: #fff; }
+    .share-btn.copy     { background: var(--dimgray); color: var(--white); }
+
+    /* ── Footer ───────────────────────────── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      padding: 48px 40px 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto 40px;
+    }
+    @media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    .footer-brand {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 1.3rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .footer-brand span { color: var(--red); }
+    .footer-desc { font-size: 0.83rem; color: var(--gray); line-height: 1.7; }
+    .footer-col h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--gray);
+      text-decoration: none;
+      margin-bottom: 8px;
+      transition: color 0.15s;
+    }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--gray);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .footer-bottom span { color: var(--gold); }
+  </style>
+</head>
+<body>
+
+<!-- ── Nav ───────────────────────────────────────── -->
+<nav>
+  <a class="nav-logo" href="#">IMPEACH <span>TRUMP</span> NOW</a>
+  <div class="nav-links">
+    <a href="#mission">Vision</a>
+    <a href="#petition">Get Involved</a>
+  </div>
+</nav>
+
+<!-- ── Top Marquee ────────────────────────────────── -->
+<div class="marquee-bar">
+  <div class="marquee-inner">
+    <span>End the Corruption &amp; Lies</span>
+    <span>Save Our Democracy</span>
+    <span>Hold Trump Accountable</span>
+    <span>Uphold the Constitution</span>
+    <span>Sign the Petition Now</span>
+    <span>End the Corruption &amp; Lies</span>
+    <span>Save Our Democracy</span>
+    <span>Hold Trump Accountable</span>
+    <span>Uphold the Constitution</span>
+    <span>Sign the Petition Now</span>
+  </div>
+</div>
+
+<!-- ── Hero ───────────────────────────────────────── -->
+<section class="hero">
+  <p class="hero-eyebrow">★ A Call to Action for Every American ★</p>
+  <h1>IMPEACH<br><span class="red">TRUMP</span><br><span class="now-text">NOW</span></h1>
+<p class="hero-sub">END THE CORRUPTION &amp; LIES.<br>LET'S SAVE OUR DEMOCRACY!</p>
+  <div class="mp3-row">
+    <button class="mp3-btn" onclick="alert('MP3 file coming soon!')"><svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0L12 7L0 14V0Z" fill="#000000"/></svg> PLAY MP3</button>
+  </div>
+  <div class="counter-wrap">
+    <div class="counter-num" id="hero-count">—</div>
+    <div class="counter-label">Americans Have Signed</div>
+  </div>
+</section>
+
+<!-- ── Scrolling Big Text ─────────────────────────── -->
+<div class="scroll-text-bar">
+  <div class="scroll-text-inner">
+    <span class="w">IMPEACH</span><span class="r">TRUMP</span>
+    <span class="w">NOW</span><span class="r">IMPEACH</span>
+    <span class="w">TRUMP</span><span class="r">NOW</span>
+    <span class="w">IMPEACH</span><span class="r">TRUMP</span>
+    <span class="w">NOW</span><span class="r">IMPEACH</span>
+    <span class="w">TRUMP</span><span class="r">NOW</span>
+    <span class="w">IMPEACH</span><span class="r">TRUMP</span>
+    <span class="w">NOW</span><span class="r">IMPEACH</span>
+  </div>
+</div>
+
+<!-- ── Mission ────────────────────────────────────── -->
+<section class="mission" id="mission">
+  <p class="section-label" style="text-align:center;">Mission &nbsp;·&nbsp; Vision &nbsp;·&nbsp; Priorities</p>
+  <h2>TOGETHER WE <span>STAND</span><br><span>DEFEND</span> OUR DEMOCRACY</h2>
+  <p>
+    Impeach Trump Now serves as a unity rallying point for Americans who are
+    ready to take action and defend our democratic ideals. We are dedicated to
+    raising awareness about the threats to our Constitution and mobilizing
+    citizens to advocate for accountability.
+  </p>
+  <p>
+    Together, we can make our voices heard and push for the change needed
+    to protect our democracy. Take a stand with us for justice as we demand
+    that Trump face the repercussions of his presidency.
+  </p>
+</section>
+
+<!-- ── Pillars ────────────────────────────────────── -->
+<div class="pillars">
+  <div class="pillar">
+    <span class="pillar-num">01</span>
+    <h3>Our Constitution<br>Has Been Violated</h3>
+    <p>We are dedicated to preserving the integrity of the laws of this land, especially the Bill of Rights and the separation of powers.</p>
+  </div>
+  <div class="pillar">
+    <span class="pillar-num">02</span>
+    <h3>Focus on American<br>Values &amp; Needs</h3>
+    <p>We need leadership that recognizes our government is for the people, by the people — not a billionaire elite.</p>
+  </div>
+  <div class="pillar">
+    <span class="pillar-num">03</span>
+    <h3>A Better Future<br>Post-Trump</h3>
+    <p>We will discuss social issues and what a post-Trump world can look like with your input and collective vision.</p>
+  </div>
+</div>
+
+<!-- ── Second marquee ─────────────────────────────── -->
+<div class="scroll-text-bar" style="border-top:1px solid var(--border)">
+  <div class="scroll-text-inner" style="animation-direction:reverse;animation-duration:20s;">
+    <span class="r">ACT NOW</span><span class="w">BE BOLD</span>
+    <span class="r">ACT NOW</span><span class="w">BE BOLD</span>
+    <span class="r">ACT NOW</span><span class="w">BE BOLD</span>
+    <span class="r">ACT NOW</span><span class="w">BE BOLD</span>
+    <span class="r">ACT NOW</span><span class="w">BE BOLD</span>
+    <span class="r">ACT NOW</span><span class="w">BE BOLD</span>
+  </div>
+</div>
+
+<!-- ── Petition Form ───────────────────────────────── -->
+<section class="form-section" id="petition">
+  <div class="form-section-inner">
+    <p class="section-label">Get Involved &amp; Impact Impeachment</p>
+    <h2>JOIN THE <span>IMPEACH</span><br>TRUMP NOW MOVEMENT</h2>
+
+    <form id="petition-form" novalidate>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="first_name">First Name <span class="req">*</span></label>
+          <input type="text" id="first_name" name="first_name" autocomplete="given-name" placeholder="Jane" />
+          <span class="field-error" id="err-first_name"></span>
+        </div>
+        <div class="field">
+          <label for="last_name">Last Name <span class="req">*</span></label>
+          <input type="text" id="last_name" name="last_name" autocomplete="family-name" placeholder="Doe" />
+          <span class="field-error" id="err-last_name"></span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address <span class="req">*</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" placeholder="jane@example.com" />
+        <span class="field-error" id="err-email"></span>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="address">Street Address <span style="font-size:0.7rem;font-weight:400;text-transform:none;letter-spacing:0;color:#555">(Optional)</span></label>
+          <input type="text" id="address" name="address" autocomplete="street-address" placeholder="123 Main St" />
+        </div>
+        <div class="field">
+          <label for="zip_code">Zip Code <span class="req">*</span></label>
+          <input type="text" id="zip_code" name="zip_code" autocomplete="postal-code" placeholder="90210" maxlength="10" />
+          <span class="field-error" id="err-zip_code"></span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="phone">Cell Phone Number <span style="font-size:0.7rem;font-weight:400;text-transform:none;letter-spacing:0;color:#555">(Optional)</span></label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(555) 867-5309" />
+        <span class="field-error" id="err-phone"></span>
+      </div>
+
+      <div class="field">
+        <label for="self_id">I Identify As</label>
+        <div class="select-wrap">
+          <select id="self_id" name="self_id">
+            <option value="">— Select (optional) —</option>
+            <option value="student">Student</option>
+            <option value="veteran">Veteran</option>
+            <option value="activist">Activist / Organizer</option>
+            <option value="legal_professional">Legal Professional</option>
+            <option value="educator">Educator</option>
+            <option value="healthcare_worker">Healthcare Worker</option>
+            <option value="faith_leader">Faith Leader</option>
+            <option value="business_owner">Business Owner</option>
+            <option value="retiree">Retiree</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="comments">Your Comment <span style="font-size:0.7rem;letter-spacing:0;text-transform:none;color:#555">(optional)</span></label>
+        <textarea id="comments" name="comments" placeholder="Why are you signing? Your voice matters…" maxlength="1000"></textarea>
+        <span style="font-size:0.75rem;color:#555;margin-top:3px;" id="char-count">0 / 1000</span>
+      </div>
+
+      <div class="divider"><hr /><span>Preferences</span><hr /></div>
+
+      <div class="checkbox-group">
+        <span class="checkbox-group-label">Stay Informed &amp; Get Involved</span>
+
+        <label class="checkbox-item">
+          <input type="checkbox" id="email_updates" name="email_updates" />
+          <span>Keep me updated via <strong>email</strong> on petition progress and campaign news.</span>
+        </label>
+        <label class="checkbox-item">
+          <input type="checkbox" id="text_updates" name="text_updates" />
+          <span>Send me <strong>text message</strong> alerts for urgent calls to action. (Msg &amp; data rates may apply.)</span>
+        </label>
+        <label class="checkbox-item">
+          <input type="checkbox" id="volunteer" name="volunteer" />
+          <span>I'm interested in <strong>volunteering</strong> — connect me with local organizers.</span>
+        </label>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submit-btn">
+        <div class="spinner"></div>
+        <span class="btn-text">★ &nbsp;SUBMIT — SIGN THE PETITION</span>
+      </button>
+
+      <div class="msg-box" id="form-msg"></div>
+    </form>
+
+    <!-- Success -->
+    <div class="success-overlay" id="success-overlay">
+      <div class="success-icon">✓</div>
+      <h3>You're Signed Up!</h3>
+      <p>
+        Thank you for standing up for democracy and accountability.<br>
+        Help amplify the message by sharing this petition with your network.
+      </p>
+      <div class="share-buttons">
+        <a class="share-btn twitter" id="share-twitter" href="#" target="_blank" rel="noopener">𝕏 Share on X</a>
+        <a class="share-btn facebook" id="share-facebook" href="#" target="_blank" rel="noopener">f Facebook</a>
+        <button class="share-btn copy" id="copy-link">🔗 Copy Link</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Recent Signers ──────────────────────────────── -->
+<section class="recent-section">
+  <div class="recent-inner">
+    <p style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(1.3rem,3vw,2rem);text-transform:uppercase;letter-spacing:0.06em;color:var(--white);text-align:center;margin-bottom:16px;">SHARE WITH YOUR FRIENDS &amp; WIN A <span style="color:var(--red);">IMPEACH NOW</span></p>
+    <p class="section-label" style="text-align:center;margin-bottom:28px;">Latest Signatures</p>
+    <div class="signer-grid" id="recent-list">
+      <p style="color:#555;font-size:0.85rem;grid-column:1/-1;">Loading recent signers…</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ─────────────────────────────────────── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">IMPEACH <span>TRUMP</span> NOW</div>
+      <p class="footer-desc">
+        A nonpartisan organization working to uphold justice and accountability
+        through the constitutional mechanism of impeachment. Together we defend democracy.
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="#mission">Vision</a>
+      <a href="#mission">About</a>
+      <a href="#petition">Get Involved</a>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <a href="#">X Podcast</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Facebook</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#">Accessibility</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms &amp; Conditions</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 by the COMMITTEE TO IMPEACH
+  </div>
+</footer>
+
+<!-- ── JS ─────────────────────────────────────────── -->
+<script>
+  const API = '';
+
+  async function loadCount() {
+    try {
+      const res = await fetch(`${API}/api/count`);
+      const data = await res.json();
+      if (data.success) {
+        document.getElementById('hero-count').textContent =
+          Number(data.total).toLocaleString();
+      }
+    } catch(e) {}
+  }
+
+  async function loadRecent() {
+    try {
+      const res = await fetch(`${API}/api/recent?limit=8`);
+      const data = await res.json();
+      const list = document.getElementById('recent-list');
+      if (!data.success || !data.recent.length) {
+        list.innerHTML = '<p style="color:#555;font-size:0.85rem;grid-column:1/-1;">No signers yet — be the first!</p>';
+        return;
+      }
+      const idLabels = {
+        student:'Student', veteran:'Veteran', activist:'Activist',
+        legal_professional:'Legal Pro', educator:'Educator',
+        healthcare_worker:'Healthcare', faith_leader:'Faith Leader',
+        business_owner:'Business', retiree:'Retiree', other:'Other'
+      };
+      list.innerHTML = data.recent.map(s => `
+        <div class="signer-card">
+          <div class="sname">${esc(s.name)}</div>
+          <div class="smeta">
+            <span>${esc(s.zip_code)}</span>
+            ${s.self_id ? `<span>${esc(idLabels[s.self_id] || s.self_id)}</span>` : ''}
+          </div>
+        </div>
+      `).join('');
+    } catch(e) {}
+  }
+
+  function esc(s) {
+    return String(s||'')
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  document.getElementById('comments').addEventListener('input', function() {
+    document.getElementById('char-count').textContent = `${this.value.length} / 1000`;
+  });
+
+  document.querySelectorAll('input, select, textarea').forEach(el => {
+    el.addEventListener('input', () => clearFieldError(el.id));
+  });
+
+  function showFieldError(id, msg) {
+    const el = document.getElementById(`err-${id}`);
+    const inp = document.getElementById(id);
+    if (el)  { el.textContent = msg; el.classList.add('show'); }
+    if (inp) inp.classList.add('error-field');
+  }
+  function clearFieldError(id) {
+    const el = document.getElementById(`err-${id}`);
+    const inp = document.getElementById(id);
+    if (el)  { el.textContent = ''; el.classList.remove('show'); }
+    if (inp) inp.classList.remove('error-field');
+  }
+  function clearAllErrors() {
+    document.querySelectorAll('.field-error').forEach(e => { e.textContent=''; e.classList.remove('show'); });
+    document.querySelectorAll('.error-field').forEach(e => e.classList.remove('error-field'));
+  }
+
+  document.getElementById('petition-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearAllErrors();
+    const btn = document.getElementById('submit-btn');
+    btn.classList.add('loading');
+    btn.disabled = true;
+
+    const payload = {
+      first_name:    document.getElementById('first_name').value,
+      last_name:     document.getElementById('last_name').value,
+      email:         document.getElementById('email').value,
+      address:       document.getElementById('address').value,
+      zip_code:      document.getElementById('zip_code').value,
+      phone:         document.getElementById('phone').value,
+      self_id:       document.getElementById('self_id').value,
+      comments:      document.getElementById('comments').value,
+      email_updates: document.getElementById('email_updates').checked,
+      text_updates:  document.getElementById('text_updates').checked,
+      volunteer:     document.getElementById('volunteer').checked,
+    };
+
+    try {
+      const res  = await fetch(`${API}/api/sign`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        document.getElementById('hero-count').textContent = Number(data.total).toLocaleString();
+        document.getElementById('petition-form').style.display = 'none';
+        document.getElementById('success-overlay').classList.add('show');
+        loadRecent();
+      } else if (res.status === 422 && data.errors) {
+        data.errors.forEach(err => showFieldError(err.field, err.message));
+        const box = document.getElementById('form-msg');
+        box.textContent = 'Please fix the highlighted fields.';
+        box.className = 'msg-box show error-msg';
+      } else {
+        const box = document.getElementById('form-msg');
+        box.textContent = data.error || 'Something went wrong. Please try again.';
+        box.className = 'msg-box show error-msg';
+      }
+    } catch(err) {
+      const box = document.getElementById('form-msg');
+      box.textContent = 'Network error. Please check your connection.';
+      box.className = 'msg-box show error-msg';
+    } finally {
+      btn.classList.remove('loading');
+      btn.disabled = false;
+    }
+  });
+
+  const shareUrl  = encodeURIComponent(window.location.href);
+  const shareText = encodeURIComponent('I just signed the petition to IMPEACH TRUMP NOW. Join me — our democracy depends on it!');
+  document.getElementById('share-twitter').href  = `https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareText}`;
+  document.getElementById('share-facebook').href = `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`;
+  document.getElementById('copy-link').addEventListener('click', () => {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      const btn = document.getElementById('copy-link');
+      btn.textContent = '✓ COPIED!';
+      setTimeout(() => { btn.textContent = '🔗 Copy Link'; }, 2000);
+    });
+  });
+
+  loadCount();
+  loadRecent();
+</script>
+</body>
+</html>
